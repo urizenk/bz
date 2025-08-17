@@ -1,0 +1,206 @@
+.settings-page {
+  .ant-tabs {
+    .ant-tabs-nav {
+      .ant-tabs-tab {
+        color: rgba(255, 255, 255, 0.7) !important;
+        
+        &.ant-tabs-tab-active {
+          color: white !important;
+          
+          .ant-tabs-tab-btn {
+            color: white !important;
+          }
+        }
+        
+        &:hover {
+          color: white !important;
+        }
+      }
+      
+      .ant-tabs-ink-bar {
+        background: #1890ff !important;
+      }
+    }
+  }
+  
+  .ant-form {
+    .ant-form-item-label > label {
+      color: white !important;
+    }
+    
+    .ant-input {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      color: white !important;
+      
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.5) !important;
+      }
+      
+      &:hover, &:focus {
+        background: rgba(255, 255, 255, 0.15) !important;
+        border-color: #1890ff !important;
+      }
+    }
+    
+    .ant-input-password {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      
+      .ant-input {
+        background: transparent !important;
+        border: none !important;
+      }
+      
+      .ant-input-suffix {
+        color: rgba(255, 255, 255, 0.6) !important;
+      }
+    }
+    
+    .ant-select {
+      .ant-select-selector {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        color: white !important;
+      }
+      
+      .ant-select-arrow {
+        color: rgba(255, 255, 255, 0.6) !important;
+      }
+    }
+    
+    .ant-input-number {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      color: white !important;
+      
+      .ant-input-number-input {
+        background: transparent !important;
+        color: white !important;
+      }
+      
+      .ant-input-number-handler-wrap {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-left-color: rgba(255, 255, 255, 0.3) !important;
+        
+        .ant-input-number-handler {
+          border-color: rgba(255, 255, 255, 0.3) !important;
+          color: rgba(255, 255, 255, 0.6) !important;
+          
+          &:hover {
+            color: white !important;
+          }
+        }
+      }
+    }
+    
+    .ant-switch {
+      &.ant-switch-checked {
+        background: #1890ff !important;
+      }
+    }
+  }
+  
+  .ant-table {
+    background: transparent !important;
+    
+    .ant-table-thead > tr > th {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+      color: white !important;
+    }
+    
+    .ant-table-tbody > tr > td {
+      background: transparent !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+    
+    .ant-table-tbody > tr:hover > td {
+      background: rgba(255, 255, 255, 0.05) !important;
+    }
+  }
+  
+  .ant-btn {
+    &.ant-btn-primary {
+      background: #1890ff !important;
+      border-color: #1890ff !important;
+      
+      &:hover {
+        background: #40a9ff !important;
+        border-color: #40a9ff !important;
+      }
+    }
+    
+    &.ant-btn-link {
+      color: #1890ff !important;
+      
+      &:hover {
+        color: #40a9ff !important;
+      }
+      
+      &.ant-btn-dangerous {
+        color: #ff4d4f !important;
+        
+        &:hover {
+          color: #ff7875 !important;
+        }
+      }
+    }
+  }
+  
+  .ant-popconfirm {
+    .ant-popover-inner {
+      background: rgba(30, 41, 59, 0.95) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      
+      .ant-popover-inner-content {
+        color: white !important;
+      }
+    }
+    
+    .ant-popover-arrow {
+      &::before {
+        background: rgba(30, 41, 59, 0.95) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      }
+    }
+  }
+  
+  .ant-pagination {
+    .ant-pagination-item {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      
+      a {
+        color: rgba(255, 255, 255, 0.8) !important;
+      }
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border-color: #1890ff !important;
+        
+        a {
+          color: white !important;
+        }
+      }
+      
+      &.ant-pagination-item-active {
+        background: #1890ff !important;
+        border-color: #1890ff !important;
+        
+        a {
+          color: white !important;
+        }
+      }
+    }
+    
+    .ant-pagination-prev, .ant-pagination-next {
+      color: rgba(255, 255, 255, 0.8) !important;
+      
+      &:hover {
+        color: white !important;
+      }
+    }
+  }
+}

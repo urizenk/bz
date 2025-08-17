@@ -1,0 +1,298 @@
+.page-settings {
+    .settings-card {
+        background: rgba(26, 35, 50, 0.8);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+        border-radius: 8px;
+
+        .ant-card-head {
+            background: transparent;
+            border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+
+            .ant-card-head-title {
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .ant-card-extra {
+                .ant-btn {
+                    background: rgba(74, 144, 226, 0.8);
+                    border-color: #4a90e2;
+                    color: #ffffff;
+                    height: 28px;
+                    padding: 0 12px;
+
+                    &:hover {
+                        background: rgba(74, 144, 226, 1);
+                        border-color: #5ba0f2;
+                        transform: translateY(-1px);
+                    }
+
+                    &:not(.ant-btn-primary) {
+                        background: rgba(74, 144, 226, 0.2);
+
+                        &:hover {
+                            background: rgba(74, 144, 226, 0.4);
+                        }
+                    }
+                }
+            }
+        }
+
+        .ant-card-body {
+            padding: 24px;
+        }
+
+        .color-setting-item {
+            padding: 16px;
+            background: rgba(0, 20, 40, 0.3);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+
+            &:hover {
+                border-color: rgba(74, 144, 226, 0.4);
+                background: rgba(0, 20, 40, 0.5);
+            }
+
+            .setting-label {
+                color: #ffffff;
+                font-size: 14px;
+                margin-bottom: 12px;
+                display: block;
+            }
+
+            .color-control {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                .color-picker {
+                    .ant-color-picker-trigger {
+                        background: rgba(0, 20, 40, 0.8);
+                        border-color: rgba(74, 144, 226, 0.3);
+
+                        &:hover {
+                            border-color: rgba(74, 144, 226, 0.6);
+                        }
+                    }
+                }
+
+                .color-preview {
+                    width: 40px;
+                    height: 32px;
+                    border-radius: 4px;
+                    border: 1px solid rgba(74, 144, 226, 0.3);
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+                }
+            }
+        }
+
+        .color-preview-section {
+            margin-top: 24px;
+            padding: 20px;
+            background: rgba(0, 20, 40, 0.2);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            border-radius: 6px;
+
+            .ant-typography {
+                color: #ffffff;
+                font-size: 14px;
+                font-weight: 600;
+                margin-bottom: 16px;
+            }
+
+            .preview-container {
+                display: flex;
+                gap: 24px;
+                justify-content: center;
+
+                .preview-item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 8px;
+
+                    .preview-circle {
+                        width: 50px;
+                        height: 50px;
+                        border-radius: 50%;
+                        border: 2px solid rgba(255, 255, 255, 0.2);
+                        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+                        transition: transform 0.3s ease;
+
+                        &:hover {
+                            transform: scale(1.1);
+                        }
+                    }
+
+                    .ant-typography {
+                        color: rgba(255, 255, 255, 0.8);
+                        font-size: 12px;
+                        font-weight: normal;
+                        margin: 0;
+                    }
+                }
+            }
+        }
+
+        .settings-description {
+            margin-top: 24px;
+            padding: 16px;
+            background: rgba(0, 20, 40, 0.2);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            border-radius: 6px;
+
+            .ant-typography {
+                color: rgba(255, 255, 255, 0.7);
+                font-size: 13px;
+                line-height: 1.6;
+                margin: 0;
+            }
+        }
+    }
+}
+
+// 颜色选择器下拉面板样式
+.ant-color-picker-panel {
+    background: rgba(26, 35, 50, 0.95);
+    border: 1px solid rgba(74, 144, 226, 0.3);
+
+    .ant-color-picker-panel-inner {
+        background: transparent;
+    }
+
+    .ant-color-picker-slider {
+        .ant-color-picker-slider-handle {
+            border-color: #ffffff;
+        }
+    }
+
+    .ant-color-picker-alpha {
+        .ant-color-picker-alpha-handle {
+            border-color: #ffffff;
+        }
+    }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+    .page-settings {
+        .settings-card {
+            .ant-card-body {
+                padding: 20px;
+            }
+
+            .color-setting-item {
+                padding: 14px;
+
+                .setting-label {
+                    font-size: 13px;
+                    margin-bottom: 10px;
+                }
+
+                .color-control {
+                    gap: 10px;
+
+                    .color-preview {
+                        width: 35px;
+                        height: 28px;
+                    }
+                }
+            }
+
+            .color-preview-section {
+                padding: 16px;
+
+                .preview-container {
+                    gap: 20px;
+
+                    .preview-item {
+                        .preview-circle {
+                            width: 40px;
+                            height: 40px;
+                        }
+
+                        .ant-typography {
+                            font-size: 11px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .page-settings {
+        .settings-card {
+            .ant-card-head {
+                .ant-card-head-title {
+                    font-size: 14px;
+                }
+
+                .ant-card-extra {
+                    .ant-btn {
+                        height: 26px;
+                        padding: 0 10px;
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            .ant-card-body {
+                padding: 16px;
+            }
+
+            .color-setting-item {
+                padding: 12px;
+
+                .setting-label {
+                    font-size: 12px;
+                    margin-bottom: 8px;
+                }
+
+                .color-control {
+                    gap: 8px;
+
+                    .color-preview {
+                        width: 30px;
+                        height: 24px;
+                    }
+                }
+            }
+
+            .color-preview-section {
+                padding: 12px;
+
+                .ant-typography {
+                    font-size: 12px;
+                    margin-bottom: 12px;
+                }
+
+                .preview-container {
+                    gap: 16px;
+
+                    .preview-item {
+                        .preview-circle {
+                            width: 35px;
+                            height: 35px;
+                        }
+
+                        .ant-typography {
+                            font-size: 10px;
+                        }
+                    }
+                }
+            }
+
+            .settings-description {
+                padding: 12px;
+
+                .ant-typography {
+                    font-size: 12px;
+                }
+            }
+        }
+    }
+}

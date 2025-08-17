@@ -1,0 +1,214 @@
+.data-processing-settings {
+    .settings-card {
+        background: rgba(26, 35, 50, 0.8);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+        border-radius: 8px;
+
+        .ant-card-head {
+            background: transparent;
+            border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+
+            .ant-card-head-title {
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .ant-card-extra {
+                .ant-btn {
+                    background: rgba(74, 144, 226, 0.8);
+                    border-color: #4a90e2;
+                    color: #ffffff;
+                    height: 28px;
+                    padding: 0 12px;
+
+                    &:hover {
+                        background: rgba(74, 144, 226, 1);
+                        border-color: #5ba0f2;
+                        transform: translateY(-1px);
+                    }
+
+                    &:not(.ant-btn-primary) {
+                        background: rgba(74, 144, 226, 0.2);
+
+                        &:hover {
+                            background: rgba(74, 144, 226, 0.4);
+                        }
+                    }
+                }
+            }
+        }
+
+        .ant-card-body {
+            padding: 24px;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: rgba(0, 20, 40, 0.3);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+
+            &:hover {
+                border-color: rgba(74, 144, 226, 0.4);
+                background: rgba(0, 20, 40, 0.5);
+            }
+
+            .setting-label {
+                color: #ffffff;
+                font-size: 14px;
+                min-width: 100px;
+            }
+
+            .setting-control {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                .setting-input {
+                    width: 120px;
+                    background: rgba(0, 20, 40, 0.8);
+                    border-color: rgba(74, 144, 226, 0.3);
+
+                    .ant-input-number-input {
+                        background: transparent;
+                        color: #ffffff;
+                    }
+
+                    &:hover {
+                        border-color: rgba(74, 144, 226, 0.6);
+                    }
+
+                    &.ant-input-number-focused {
+                        border-color: #4a90e2;
+                        box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+                    }
+
+                    .ant-input-number-handler-wrap {
+                        background: rgba(74, 144, 226, 0.1);
+
+                        .ant-input-number-handler {
+                            border-color: rgba(74, 144, 226, 0.3);
+                            color: rgba(255, 255, 255, 0.8);
+
+                            &:hover {
+                                color: #4a90e2;
+                            }
+                        }
+                    }
+                }
+
+                .setting-unit {
+                    color: rgba(255, 255, 255, 0.8);
+                    font-size: 14px;
+                    min-width: 20px;
+                }
+            }
+        }
+
+        .settings-description {
+            margin-top: 24px;
+            padding: 16px;
+            background: rgba(0, 20, 40, 0.2);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            border-radius: 6px;
+
+            .ant-typography {
+                color: rgba(255, 255, 255, 0.7);
+                font-size: 13px;
+                line-height: 1.6;
+                margin: 0;
+            }
+        }
+    }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+    .data-processing-settings {
+        .settings-card {
+            .ant-card-body {
+                padding: 20px;
+            }
+
+            .setting-item {
+                padding: 10px 12px;
+
+                .setting-label {
+                    font-size: 13px;
+                    min-width: 90px;
+                }
+
+                .setting-control {
+                    .setting-input {
+                        width: 100px;
+                    }
+
+                    .setting-unit {
+                        font-size: 13px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .data-processing-settings {
+        .settings-card {
+            .ant-card-head {
+                .ant-card-head-title {
+                    font-size: 14px;
+                }
+
+                .ant-card-extra {
+                    .ant-btn {
+                        height: 26px;
+                        padding: 0 10px;
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            .ant-card-body {
+                padding: 16px;
+            }
+
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                padding: 12px;
+
+                .setting-label {
+                    font-size: 12px;
+                    min-width: auto;
+                }
+
+                .setting-control {
+                    align-self: flex-end;
+
+                    .setting-input {
+                        width: 80px;
+                    }
+
+                    .setting-unit {
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            .settings-description {
+                padding: 12px;
+
+                .ant-typography {
+                    font-size: 12px;
+                }
+            }
+        }
+    }
+}

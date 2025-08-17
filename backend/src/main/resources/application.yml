@@ -1,0 +1,173 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: pump-visualization
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/pump_visualization?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    username: root
+    password: 123456
+    druid:
+      initial-size: 5
+      min-idle: 10
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1 FROM DUAL
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      filter:
+        stat:
+          enabled: true
+          log-slow-sql: true
+          slow-sql-millis: 1000
+          merge-sql: true
+        wall:
+          enabled: true
+        slf4j:
+          enabled: true
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 10s
+    lettuce:
+      pool:
+        min-idle: 0
+        max-idle: 8
+        max-active: 8
+        max-wait: -1ms
+  # 定时任务配置
+  quartz:
+    job-store-type: memory
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: PumpScheduler
+            instanceId: AUTO
+          threadPool:
+            threadCount: 10
+            threadPriority: 5
+            threadsInheritContextClassLoaderOfInitializingThread: true
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.example.pumpvisualization.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 时序数据库配置
+influxdb:
+  url: http://localhost:8086
+  token: your-influxdb-token
+  org: pump-monitoring
+  bucket: pump-data
+  timeout: 10s
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# 泵组配置
+pump:
+  # 设备连接配置
+  device:
+    # 连接类型: modbus, tcp
+    type: modbus
+    # Modbus设备配置
+    modbus:
+      host: 192.168.1.100
+      port: 502
+      timeout: 5000
+      retry-count: 3
+      retry-interval: 1000
+      unit-id: 1
+    # TCP设备配置
+    tcp:
+      host: 192.168.1.100
+      port: 8888
+      timeout: 5000
+      retry-count: 3
+      retry-interval: 1000
+      heartbeat-interval: 30000
+  # 数据配置
+  data:
+    # 数据采集间隔(毫秒)
+    collect-interval: 1000
+    # 数据缓冲池大小(条)
+    buffer-size: 1000
+    # 数据保留天数
+    retention-days: 90
+    # 数据聚合间隔(秒)
+    aggregation-interval: 60
+    # 自动扩容阈值(%)
+    auto-expand-threshold: 80
+    # 告警配置
+    alarm:
+      enabled: true
+      # 告警触发后回溯数据量(条)
+      lookback-count: 50
+      # 告警阈值配置
+      thresholds:
+        vibration-high: 5.0
+        vibration-warning: 3.0
+        temperature-high: 80.0
+        temperature-warning: 70.0
+        pressure-high: 1.5
+        pressure-warning: 1.2
+
+# 日志配置
+logging:
+  level:
+    com.example.pumpvisualization: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/pump-visualization.log
+    max-size: 100MB
+    max-history: 30
+
+# Netty高吞吐接收测试配置（按需启用）
+netty:
+  receiver:
+    enabled: false
+    protocol: tcp # tcp 或 udp
+    bind-address: 0.0.0.0
+    port: 19000
+    boss-threads: 1
+    worker-threads: 0
+    tcp-no-delay: true
+    so-keepalive: true
+    so-rcvbuf: 16777216 # 16MB，根据内存适当调整
+    so-backlog: 8192
+    expected-message-bytes: 0
+    max-datagram-bytes: 2048
+    metrics-interval-ms: 1000
+    log-each-connection: false

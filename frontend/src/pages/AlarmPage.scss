@@ -1,0 +1,308 @@
+.alarm-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+    
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        background: rgba(26, 35, 50, 0.8);
+        border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+        backdrop-filter: blur(10px);
+
+        .header-left {
+            h1 {
+                color: #ffffff;
+                margin: 0 0 8px 0;
+                font-size: 24px;
+                font-weight: 600;
+                background: linear-gradient(45deg, #4a90e2, #74b9ff);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .breadcrumb {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 14px;
+
+                .separator {
+                    color: rgba(255, 255, 255, 0.5);
+                }
+
+                span:not(.separator) {
+                    cursor: pointer;
+                    transition: color 0.3s ease;
+
+                    &:hover {
+                        color: #4a90e2;
+                    }
+                }
+            }
+        }
+
+        .header-right {
+            .ant-btn {
+                background: rgba(74, 144, 226, 0.8);
+                border-color: #4a90e2;
+                color: #ffffff;
+                height: 36px;
+                padding: 0 16px;
+
+                &:hover {
+                    background: rgba(74, 144, 226, 1);
+                    border-color: #5ba0f2;
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+                }
+
+                &:not(.ant-btn-primary) {
+                    background: rgba(74, 144, 226, 0.2);
+
+                    &:hover {
+                        background: rgba(74, 144, 226, 0.4);
+                    }
+                }
+
+                .anticon {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+
+    .page-content {
+        padding: 0;
+
+        .alarm-tabs {
+            .ant-tabs-nav {
+                background: rgba(26, 35, 50, 0.6);
+                margin: 0;
+                padding: 0 24px;
+                border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+
+                &::before {
+                    border-bottom: none;
+                }
+
+                .ant-tabs-nav-wrap {
+                    .ant-tabs-nav-list {
+                        .ant-tabs-tab {
+                            background: transparent;
+                            border: none;
+                            color: rgba(255, 255, 255, 0.7);
+                            font-size: 16px;
+                            font-weight: 500;
+                            padding: 16px 24px;
+                            margin: 0 8px;
+                            border-radius: 8px 8px 0 0;
+                            transition: all 0.3s ease;
+
+                            &:hover {
+                                color: #4a90e2;
+                                background: rgba(74, 144, 226, 0.1);
+                            }
+
+                            &.ant-tabs-tab-active {
+                                color: #ffffff;
+                                background: rgba(74, 144, 226, 0.2);
+                                border-bottom: 2px solid #4a90e2;
+
+                                .ant-tabs-tab-btn {
+                                    color: #ffffff;
+                                }
+                            }
+
+                            .ant-tabs-tab-btn {
+                                .anticon {
+                                    margin-right: 8px;
+                                    font-size: 16px;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .ant-tabs-ink-bar {
+                    background: #4a90e2;
+                    height: 3px;
+                }
+            }
+
+            .ant-tabs-content-holder {
+                background: transparent;
+
+                .ant-tabs-content {
+                    .ant-tabs-tabpane {
+                        padding: 0;
+                        background: transparent;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+    .alarm-page {
+        .page-header {
+            padding: 16px 20px;
+
+            .header-left {
+                h1 {
+                    font-size: 20px;
+                }
+
+                .breadcrumb {
+                    font-size: 13px;
+                }
+            }
+
+            .header-right {
+                .ant-btn {
+                    height: 32px;
+                    padding: 0 12px;
+                    font-size: 13px;
+
+                    .anticon {
+                        font-size: 13px;
+                    }
+                }
+            }
+        }
+
+        .page-content {
+            .alarm-tabs {
+                .ant-tabs-nav {
+                    padding: 0 20px;
+
+                    .ant-tabs-nav-wrap {
+                        .ant-tabs-nav-list {
+                            .ant-tabs-tab {
+                                font-size: 14px;
+                                padding: 12px 16px;
+                                margin: 0 4px;
+
+                                .ant-tabs-tab-btn {
+                                    .anticon {
+                                        font-size: 14px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .alarm-page {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 16px;
+
+            .header-left {
+                h1 {
+                    font-size: 18px;
+                }
+
+                .breadcrumb {
+                    font-size: 12px;
+                }
+            }
+
+            .header-right {
+                align-self: flex-end;
+
+                .ant-space {
+                    .ant-space-item {
+                        .ant-btn {
+                            height: 28px;
+                            padding: 0 10px;
+                            font-size: 12px;
+
+                            .anticon {
+                                font-size: 12px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .page-content {
+            .alarm-tabs {
+                .ant-tabs-nav {
+                    padding: 0 16px;
+
+                    .ant-tabs-nav-wrap {
+                        .ant-tabs-nav-list {
+                            .ant-tabs-tab {
+                                font-size: 13px;
+                                padding: 10px 12px;
+                                margin: 0 2px;
+
+                                .ant-tabs-tab-btn {
+                                    .anticon {
+                                        font-size: 13px;
+                                        margin-right: 6px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 动画效果
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alarm-page {
+    animation: slideInFromTop 0.6s ease-out;
+}
+
+.ant-tabs-tabpane {
+    animation: slideInFromTop 0.4s ease-out;
+}
+
+// 滚动条样式
+.alarm-page {
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(74, 144, 226, 0.3);
+        border-radius: 3px;
+
+        &:hover {
+            background: rgba(74, 144, 226, 0.5);
+        }
+    }
+}

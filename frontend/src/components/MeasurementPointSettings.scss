@@ -1,0 +1,375 @@
+.measurement-point-settings {
+    .settings-card {
+        background: rgba(26, 35, 50, 0.8);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+        border-radius: 8px;
+
+        .ant-card-head {
+            background: transparent;
+            border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+
+            .ant-card-head-title {
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .ant-card-extra {
+                .ant-btn {
+                    background: rgba(74, 144, 226, 0.8);
+                    border-color: #4a90e2;
+                    color: #ffffff;
+                    height: 28px;
+                    padding: 0 12px;
+
+                    &:hover {
+                        background: rgba(74, 144, 226, 1);
+                        border-color: #5ba0f2;
+                        transform: translateY(-1px);
+                    }
+
+                    &:not(.ant-btn-primary) {
+                        background: rgba(74, 144, 226, 0.2);
+
+                        &:hover {
+                            background: rgba(74, 144, 226, 0.4);
+                        }
+                    }
+                }
+            }
+        }
+
+        .ant-card-body {
+            padding: 24px;
+        }
+
+        .points-table {
+            .ant-table {
+                background: transparent;
+
+                .ant-table-thead > tr > th {
+                    background: rgba(74, 144, 226, 0.2);
+                    border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+                    color: #ffffff;
+                    font-weight: 600;
+                    text-align: center;
+                }
+
+                .ant-table-tbody > tr {
+                    background: rgba(26, 35, 50, 0.6);
+
+                    &:hover {
+                        background: rgba(74, 144, 226, 0.1) !important;
+                    }
+
+                    > td {
+                        border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+                        color: rgba(255, 255, 255, 0.9);
+                        text-align: center;
+                    }
+                }
+
+                .ant-table-pagination {
+                    .ant-pagination-item {
+                        background: rgba(74, 144, 226, 0.2);
+                        border-color: rgba(74, 144, 226, 0.3);
+
+                        a {
+                            color: #ffffff;
+                        }
+
+                        &:hover {
+                            background: rgba(74, 144, 226, 0.4);
+                            border-color: #4a90e2;
+                        }
+
+                        &.ant-pagination-item-active {
+                            background: #4a90e2;
+                            border-color: #4a90e2;
+
+                            a {
+                                color: #ffffff;
+                            }
+                        }
+                    }
+
+                    .ant-pagination-prev,
+                    .ant-pagination-next {
+                        .ant-pagination-item-link {
+                            background: rgba(74, 144, 226, 0.2);
+                            border-color: rgba(74, 144, 226, 0.3);
+                            color: #ffffff;
+
+                            &:hover {
+                                background: rgba(74, 144, 226, 0.4);
+                                border-color: #4a90e2;
+                            }
+                        }
+                    }
+
+                    .ant-pagination-total-text {
+                        color: rgba(255, 255, 255, 0.8);
+                    }
+                }
+            }
+
+            .ant-btn-link {
+                color: #4a90e2;
+                padding: 0;
+                height: auto;
+
+                &:hover {
+                    color: #5ba0f2;
+                }
+
+                &.ant-btn-dangerous {
+                    color: #ff4d4f;
+
+                    &:hover {
+                        color: #ff7875;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 弹窗样式
+.point-modal {
+    .ant-modal-content {
+        background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+        border: 1px solid #4a90e2;
+        border-radius: 8px;
+    }
+
+    .ant-modal-header {
+        background: transparent;
+        border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-modal-title {
+            color: #ffffff;
+            font-weight: 600;
+        }
+    }
+
+    .ant-modal-body {
+        background: transparent;
+        padding: 24px;
+    }
+
+    .ant-modal-footer {
+        background: transparent;
+        border-top: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-btn {
+            background: rgba(74, 144, 226, 0.8);
+            border-color: #4a90e2;
+            color: #ffffff;
+
+            &:hover {
+                background: rgba(74, 144, 226, 1);
+                border-color: #5ba0f2;
+            }
+
+            &:not(.ant-btn-primary) {
+                background: rgba(74, 144, 226, 0.2);
+
+                &:hover {
+                    background: rgba(74, 144, 226, 0.4);
+                }
+            }
+        }
+    }
+
+    .ant-form {
+        .ant-form-item-label > label {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .ant-input,
+        .ant-input-number {
+            background: rgba(0, 20, 40, 0.8);
+            border-color: rgba(74, 144, 226, 0.3);
+            color: #ffffff;
+
+            &:hover {
+                border-color: rgba(74, 144, 226, 0.6);
+            }
+
+            &:focus,
+            &.ant-input-focused {
+                border-color: #4a90e2;
+                box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+            }
+
+            &::placeholder {
+                color: rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        .ant-input-number {
+            .ant-input-number-input {
+                background: transparent;
+                color: #ffffff;
+            }
+
+            .ant-input-number-handler-wrap {
+                background: rgba(74, 144, 226, 0.1);
+
+                .ant-input-number-handler {
+                    border-color: rgba(74, 144, 226, 0.3);
+                    color: rgba(255, 255, 255, 0.8);
+
+                    &:hover {
+                        color: #4a90e2;
+                    }
+                }
+            }
+        }
+
+        .ant-form-item-explain-error {
+            color: #ff4d4f;
+        }
+    }
+
+    .ant-modal-close {
+        color: #ffffff;
+
+        &:hover {
+            color: #4a90e2;
+        }
+    }
+}
+
+// 确认弹窗样式
+.ant-popconfirm {
+    .ant-popover-inner {
+        background: rgba(26, 35, 50, 0.95);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-popover-inner-content {
+            color: rgba(255, 255, 255, 0.9);
+
+            .ant-popconfirm-buttons {
+                .ant-btn {
+                    background: rgba(74, 144, 226, 0.8);
+                    border-color: #4a90e2;
+                    color: #ffffff;
+
+                    &:hover {
+                        background: rgba(74, 144, 226, 1);
+                        border-color: #5ba0f2;
+                    }
+
+                    &.ant-btn-default {
+                        background: rgba(74, 144, 226, 0.2);
+
+                        &:hover {
+                            background: rgba(74, 144, 226, 0.4);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .ant-popover-arrow {
+        &::before {
+            background: rgba(26, 35, 50, 0.95);
+            border: 1px solid rgba(74, 144, 226, 0.3);
+        }
+    }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+    .measurement-point-settings {
+        .settings-card {
+            .ant-card-body {
+                padding: 20px;
+            }
+
+            .points-table {
+                .ant-table {
+                    font-size: 13px;
+
+                    .ant-table-thead > tr > th {
+                        padding: 8px;
+                        font-size: 13px;
+                    }
+
+                    .ant-table-tbody > tr > td {
+                        padding: 8px;
+                    }
+                }
+            }
+        }
+    }
+
+    .point-modal {
+        .ant-modal-body {
+            padding: 20px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .measurement-point-settings {
+        .settings-card {
+            .ant-card-head {
+                .ant-card-head-title {
+                    font-size: 14px;
+                }
+
+                .ant-card-extra {
+                    .ant-btn {
+                        height: 26px;
+                        padding: 0 10px;
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            .ant-card-body {
+                padding: 16px;
+            }
+
+            .points-table {
+                .ant-table {
+                    font-size: 12px;
+
+                    .ant-table-thead > tr > th {
+                        padding: 6px 4px;
+                        font-size: 12px;
+                    }
+
+                    .ant-table-tbody > tr > td {
+                        padding: 6px 4px;
+                    }
+                }
+            }
+        }
+    }
+
+    .point-modal {
+        .ant-modal-content {
+            margin: 10px;
+        }
+
+        .ant-modal-body {
+            padding: 16px;
+        }
+
+        .ant-form {
+            .ant-form-item-label > label {
+                font-size: 13px;
+            }
+
+            .ant-input,
+            .ant-input-number {
+                font-size: 13px;
+            }
+        }
+    }
+}

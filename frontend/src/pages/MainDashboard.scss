@@ -1,0 +1,995 @@
+.pump-dashboard {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1428 0%, #1a2b47 50%, #2d4a6b 100%);
+    font-family: 'Microsoft YaHei', sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+
+    // 顶部标题栏
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        background: rgba(0, 20, 40, 0.8);
+        border-bottom: 1px solid rgba(100, 150, 200, 0.3);
+
+        .header-left {
+            .nav-tabs {
+                display: flex;
+                gap: 2px;
+
+                .nav-tab {
+                    background: rgba(0, 150, 255, 0.6);
+                    border: none;
+                    color: #ffffff;
+                    font-size: 12px;
+                    height: 28px;
+                    padding: 0 16px;
+                    border-radius: 0;
+
+                    &.active {
+                        background: rgba(0, 150, 255, 1);
+                    }
+
+                    &:hover {
+                        background: rgba(0, 150, 255, 0.8);
+                    }
+                }
+            }
+        }
+
+        .header-center {
+            .title {
+                margin: 0;
+                font-size: 24px;
+                font-weight: 600;
+                color: #ffffff;
+                text-shadow: 0 0 10px rgba(0, 150, 255, 0.5);
+            }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            .weather-info {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 14px;
+
+                .weather-icon {
+                    font-size: 16px;
+                }
+            }
+
+            .control-buttons {
+                display: flex;
+                gap: 8px;
+
+                .control-btn {
+                    background: rgba(255, 255, 255, 0.1);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    color: #ffffff;
+                    font-size: 12px;
+                    height: 28px;
+                    padding: 0 12px;
+
+                    &:hover {
+                        background: rgba(255, 255, 255, 0.2);
+                        border-color: rgba(255, 255, 255, 0.3);
+                    }
+                }
+            }
+        }
+    }
+
+    // 主要内容区域
+    .main-content {
+        display: flex;
+        height: calc(100vh - 120px);
+        padding: 20px;
+        gap: 20px;
+
+        // 左侧控制面板
+        .left-panel {
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            .circular-indicator {
+                position: relative;
+                width: 120px;
+                height: 120px;
+                margin: 0 auto;
+
+                .circle-progress {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    position: relative;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 50%;
+                        border: 3px solid rgba(255, 255, 255, 0.2);
+                    }
+
+                    .circle-value {
+                        text-align: center;
+                        z-index: 1;
+
+                        .value {
+                            display: block;
+                            font-size: 18px;
+                            font-weight: 600;
+                            color: #ffffff;
+                        }
+
+                        .unit {
+                            display: block;
+                            font-size: 12px;
+                            color: rgba(255, 255, 255, 0.7);
+                        }
+                    }
+                }
+
+                .indicator-label {
+                    text-align: center;
+                    margin-top: 8px;
+                    font-size: 14px;
+                    color: rgba(255, 255, 255, 0.8);
+                }
+
+                &.power {
+                    .circle-progress::before {
+                        border-color: #00ffff;
+                        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+                    }
+                }
+
+                &.speed {
+                    .circle-progress::before {
+                        border-color: #ff9500;
+                        box-shadow: 0 0 20px rgba(255, 149, 0, 0.3);
+                    }
+                }
+            }
+
+            .platform-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+
+                .platform-btn {
+                    background: rgba(0, 100, 200, 0.6);
+                    border: 1px solid rgba(0, 150, 255, 0.4);
+                    color: #ffffff;
+                    font-size: 12px;
+                    height: 36px;
+                    border-radius: 18px;
+
+                    &:hover {
+                        background: rgba(0, 100, 200, 0.8);
+                        border-color: rgba(0, 150, 255, 0.6);
+                    }
+                }
+            }
+        }
+
+        // 中间泵组模型区域
+        .center-model {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+
+            // 左侧测点显示
+            .left-measurement-points {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                width: 200px;
+                z-index: 10;
+
+                .measurement-point-card {
+                    background: rgba(0, 20, 40, 0.8);
+                    border: 1px solid rgba(100, 150, 200, 0.3);
+                    border-radius: 4px;
+                    padding: 8px;
+                    margin-bottom: 8px;
+                    font-size: 11px;
+
+                    .point-header {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        margin-bottom: 6px;
+
+                        .point-name {
+                            color: rgba(255, 255, 255, 0.9);
+                            font-size: 10px;
+                            flex: 1;
+                        }
+
+                        .ant-checkbox {
+                            .ant-checkbox-inner {
+                                background: rgba(255, 255, 255, 0.1);
+                                border-color: rgba(255, 255, 255, 0.3);
+                                width: 12px;
+                                height: 12px;
+                            }
+                        }
+                    }
+
+                    .mini-chart-container {
+                        height: 40px;
+                        background: rgba(0, 0, 0, 0.3);
+                        border-radius: 2px;
+                        overflow: hidden;
+
+                        .mini-waveform {
+                            width: 100%;
+                            height: 100%;
+                        }
+                    }
+                }
+            }
+
+            // 右侧测点显示
+            .right-measurement-points {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                width: 200px;
+                z-index: 10;
+
+                .measurement-point-card {
+                    background: rgba(0, 20, 40, 0.8);
+                    border: 1px solid rgba(100, 150, 200, 0.3);
+                    border-radius: 4px;
+                    padding: 8px;
+                    margin-bottom: 8px;
+                    font-size: 11px;
+
+                    .point-header {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        margin-bottom: 6px;
+
+                        .point-name {
+                            color: rgba(255, 255, 255, 0.9);
+                            font-size: 10px;
+                            flex: 1;
+                        }
+
+                        .ant-checkbox {
+                            .ant-checkbox-inner {
+                                background: rgba(255, 255, 255, 0.1);
+                                border-color: rgba(255, 255, 255, 0.3);
+                                width: 12px;
+                                height: 12px;
+                            }
+                        }
+                    }
+
+                    .mini-chart-container {
+                        height: 40px;
+                        background: rgba(0, 0, 0, 0.3);
+                        border-radius: 2px;
+                        overflow: hidden;
+
+                        .mini-waveform {
+                            width: 100%;
+                            height: 100%;
+                        }
+                    }
+                }
+            }
+
+            .pump-model {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(0, 20, 40, 0.3);
+                border: 1px solid rgba(100, 150, 200, 0.2);
+                border-radius: 8px;
+                margin: 20px 240px;
+                position: relative;
+                overflow: hidden;
+
+                .pump-image {
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    .pump-equipment-image {
+                        max-width: 80%;
+                        max-height: 80%;
+                        object-fit: contain;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+                    }
+
+                    .model-placeholder {
+                        text-align: center;
+                        color: rgba(255, 255, 255, 0.6);
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+
+                        .pump-icon {
+                            font-size: 48px;
+                            margin-bottom: 16px;
+                        }
+
+                        p {
+                            margin: 4px 0;
+                            font-size: 16px;
+                        }
+                    }
+                }
+
+                // 测点指示器
+                .measurement-point-indicator {
+                    position: absolute;
+                    cursor: pointer;
+                    z-index: 15;
+
+                    .point-dot {
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: #ff4d4f;
+                        box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.7);
+                        animation: pulse 2s infinite;
+                    }
+
+                    .point-line {
+                        width: 20px;
+                        height: 1px;
+                        background: rgba(255, 255, 255, 0.6);
+                        margin-top: 2px;
+                    }
+
+                    &:hover {
+                        .point-dot {
+                            background: #52c41a;
+                            animation-duration: 1s;
+                        }
+                    }
+
+                    // 具体测点位置
+                    &.motor_x {
+                        top: 25%;
+                        left: 15%;
+                    }
+
+                    &.motor_y {
+                        top: 35%;
+                        left: 15%;
+                    }
+
+                    &.pump_x {
+                        top: 45%;
+                        left: 15%;
+                    }
+
+                    &.pump_y {
+                        top: 55%;
+                        left: 15%;
+                    }
+
+                    &.upper_x {
+                        top: 25%;
+                        right: 15%;
+
+                        .point-line {
+                            margin-left: -20px;
+                        }
+                    }
+
+                    &.upper_y {
+                        top: 35%;
+                        right: 15%;
+
+                        .point-line {
+                            margin-left: -20px;
+                        }
+                    }
+
+                    &.outlet_pressure {
+                        top: 45%;
+                        right: 15%;
+
+                        .point-line {
+                            margin-left: -20px;
+                        }
+                    }
+                }
+            }
+
+            // 底部轴心轨迹图
+            .bottom-orbit-charts {
+                position: absolute;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                gap: 40px;
+                z-index: 10;
+
+                .orbit-chart-item {
+                    text-align: center;
+
+                    .orbit-header {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        margin-bottom: 8px;
+                        font-size: 12px;
+                        color: rgba(255, 255, 255, 0.8);
+
+                        .ant-checkbox {
+                            .ant-checkbox-inner {
+                                background: rgba(255, 255, 255, 0.1);
+                                border-color: rgba(255, 255, 255, 0.3);
+                                width: 12px;
+                                height: 12px;
+                            }
+                        }
+                    }
+
+                    .mini-orbit {
+                        background: rgba(0, 20, 40, 0.8);
+                        border: 1px solid rgba(100, 150, 200, 0.3);
+                        border-radius: 4px;
+                        padding: 8px;
+                        position: relative;
+
+                        .orbit-scale {
+                            display: flex;
+                            justify-content: space-between;
+                            margin-top: 4px;
+                            font-size: 10px;
+                            color: rgba(255, 255, 255, 0.6);
+                        }
+                    }
+                }
+            }
+
+            .alarm-info {
+                position: absolute;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: rgba(0, 20, 40, 0.6);
+                border: 1px solid rgba(100, 150, 200, 0.3);
+                border-radius: 4px;
+                padding: 8px 16px;
+                font-size: 12px;
+
+                .alarm-status {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    .status-dot {
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+
+                        &.online {
+                            background: #52c41a;
+                            box-shadow: 0 0 8px rgba(82, 196, 26, 0.6);
+                        }
+                    }
+
+                    span {
+                        color: rgba(255, 255, 255, 0.8);
+                    }
+                }
+
+                .status-right {
+                    color: rgba(255, 255, 255, 0.7);
+                }
+            }
+        }
+
+        // 右侧控制面板
+        .right-panel {
+            width: 320px;
+            background: rgba(0, 20, 40, 0.6);
+            border: 1px solid rgba(100, 150, 200, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            overflow-y: auto;
+
+            .indicator-settings {
+                h3 {
+                    color: #ffffff;
+                    font-size: 16px;
+                    margin-bottom: 16px;
+                    text-align: center;
+                }
+
+                .settings-content {
+                    margin-bottom: 20px;
+
+                    .setting-item {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        padding: 6px 0;
+                        font-size: 12px;
+                        color: rgba(255, 255, 255, 0.8);
+                        border-bottom: 1px solid rgba(100, 150, 200, 0.1);
+
+                        &:last-child {
+                            border-bottom: none;
+                        }
+                    }
+                }
+
+                .vibration-controls {
+                    margin-bottom: 20px;
+
+                    .control-row {
+                        display: flex;
+                        justify-content: space-between;
+                        margin-bottom: 8px;
+
+                        .ant-checkbox-wrapper {
+                            color: rgba(255, 255, 255, 0.8);
+                            font-size: 12px;
+
+                            .ant-checkbox {
+                                .ant-checkbox-inner {
+                                    background: rgba(255, 255, 255, 0.1);
+                                    border-color: rgba(255, 255, 255, 0.3);
+                                }
+
+                                &.ant-checkbox-checked {
+                                    .ant-checkbox-inner {
+                                        background: #1890ff;
+                                        border-color: #1890ff;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .swing-params {
+                    margin-bottom: 20px;
+
+                    h4 {
+                        color: #ffffff;
+                        font-size: 14px;
+                        margin-bottom: 12px;
+                    }
+
+                    .param-display {
+                        background: rgba(0, 0, 0, 0.3);
+                        border: 1px solid rgba(100, 150, 200, 0.2);
+                        border-radius: 4px;
+                        padding: 12px;
+
+                        .param-item {
+                            .param-details {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 4px;
+                                margin-top: 8px;
+
+                                span {
+                                    font-size: 11px;
+                                    color: rgba(255, 255, 255, 0.7);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .orbit-section {
+                    .orbit-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 12px;
+
+                        .ant-checkbox-wrapper {
+                            color: rgba(255, 255, 255, 0.8);
+                            font-size: 12px;
+                        }
+
+                        span {
+                            font-size: 12px;
+                            color: rgba(255, 255, 255, 0.6);
+                        }
+                    }
+
+                    .orbit-charts {
+                        display: flex;
+                        gap: 16px;
+                        justify-content: center;
+
+                        .orbit-chart-container {
+                            text-align: center;
+
+                            .chart-label {
+                                display: block;
+                                font-size: 10px;
+                                color: rgba(255, 255, 255, 0.6);
+                                margin-top: 4px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 底部状态栏
+    .bottom-status {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 20px;
+        background: rgba(0, 20, 40, 0.8);
+        border-top: 1px solid rgba(100, 150, 200, 0.3);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.7);
+
+        .status-right {
+            color: rgba(255, 255, 255, 0.8);
+        }
+    }
+}
+
+// 响应式设计
+@media (max-width: 1400px) {
+    .pump-dashboard {
+        .main-content {
+            .left-panel {
+                width: 180px;
+
+                .circular-indicator {
+                    width: 100px;
+                    height: 100px;
+
+                    .circle-value {
+                        .value {
+                            font-size: 16px;
+                        }
+                    }
+                }
+            }
+
+            .right-panel {
+                width: 280px;
+                padding: 12px;
+            }
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .pump-dashboard {
+        .header {
+            .header-center {
+                .title {
+                    font-size: 20px;
+                }
+            }
+        }
+
+        .main-content {
+            flex-direction: column;
+            height: auto;
+
+            .left-panel {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-around;
+                align-items: center;
+
+                .platform-buttons {
+                    flex-direction: row;
+                    gap: 8px;
+
+                    .platform-btn {
+                        font-size: 11px;
+                        height: 32px;
+                        padding: 0 12px;
+                    }
+                }
+            }
+
+            .center-model {
+                height: 400px;
+            }
+
+            .right-panel {
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .pump-dashboard {
+        .header {
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+
+            .header-left,
+            .header-right {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-center {
+                .title {
+                    font-size: 18px;
+                }
+            }
+        }
+
+        .main-content {
+            padding: 10px;
+
+            .left-panel {
+                .circular-indicator {
+                    width: 80px;
+                    height: 80px;
+
+                    .circle-value {
+                        .value {
+                            font-size: 14px;
+                        }
+
+                        .unit {
+                            font-size: 10px;
+                        }
+                    }
+                }
+
+                .platform-buttons {
+                    .platform-btn {
+                        font-size: 10px;
+                        height: 28px;
+                        padding: 0 8px;
+                    }
+                }
+            }
+
+            .center-model {
+                height: 300px;
+
+                .vibration-data {
+                    position: static;
+                    margin-bottom: 10px;
+
+                    .vibration-item {
+                        font-size: 11px;
+
+                        .ant-progress {
+                            max-width: 100px;
+                        }
+                    }
+                }
+
+                .alarm-info {
+                    position: static;
+                    justify-content: center;
+                    margin-top: 10px;
+                }
+            }
+        }
+    }
+}
+
+// 动画效果
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 255, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 255, 0);
+    }
+}
+
+.pump-dashboard {
+    animation: fadeInUp 0.6s ease-out;
+
+    .circular-indicator {
+        .circle-progress::before {
+            animation: pulse 2s infinite;
+        }
+    }
+
+    .status-dot.online {
+        animation: pulse 2s infinite;
+    }
+}
+
+// 弹窗和抽屉样式
+.chart-modal {
+    .ant-modal-content {
+        background: linear-gradient(135deg, #0a1428 0%, #1a2b47 50%, #2d4a6b 100%);
+        border: 1px solid rgba(100, 150, 200, 0.3);
+    }
+
+    .ant-modal-header {
+        background: transparent;
+        border-bottom: 1px solid rgba(100, 150, 200, 0.3);
+
+        .ant-modal-title {
+            color: #ffffff;
+        }
+    }
+
+    .ant-modal-body {
+        background: transparent;
+        color: #ffffff;
+
+        h4 {
+            color: #ffffff;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+    }
+
+    .ant-modal-close {
+        color: rgba(255, 255, 255, 0.7);
+
+        &:hover {
+            color: #ffffff;
+        }
+    }
+}
+
+.chart-drawer {
+    .ant-drawer-content {
+        background: linear-gradient(135deg, #0a1428 0%, #1a2b47 50%, #2d4a6b 100%);
+    }
+
+    .ant-drawer-header {
+        background: transparent;
+        border-bottom: 1px solid rgba(100, 150, 200, 0.3);
+
+        .ant-drawer-title {
+            color: #ffffff;
+        }
+    }
+
+    .ant-drawer-body {
+        background: transparent;
+        color: #ffffff;
+
+        h4 {
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+    }
+
+    .ant-drawer-close {
+        color: rgba(255, 255, 255, 0.7);
+
+        &:hover {
+            color: #ffffff;
+        }
+    }
+}
+
+.settings-drawer {
+    .ant-drawer-content {
+        background: linear-gradient(135deg, #0a1428 0%, #1a2b47 50%, #2d4a6b 100%);
+    }
+
+    .ant-drawer-header {
+        background: transparent;
+        border-bottom: 1px solid rgba(100, 150, 200, 0.3);
+
+        .ant-drawer-title {
+            color: #ffffff;
+        }
+    }
+
+    .ant-drawer-body {
+        background: transparent;
+        color: #ffffff;
+    }
+
+    .settings-content {
+        .setting-section {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(100, 150, 200, 0.2);
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            h4 {
+                color: #ffffff;
+                margin-bottom: 12px;
+                font-size: 16px;
+            }
+
+            .setting-item {
+                margin-bottom: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                .ant-checkbox-wrapper {
+                    color: rgba(255, 255, 255, 0.8);
+
+                    .ant-checkbox {
+                        .ant-checkbox-inner {
+                            background: rgba(255, 255, 255, 0.1);
+                            border-color: rgba(255, 255, 255, 0.3);
+                        }
+
+                        &.ant-checkbox-checked {
+                            .ant-checkbox-inner {
+                                background: #1890ff;
+                                border-color: #1890ff;
+                            }
+                        }
+                    }
+                }
+
+                .ant-btn {
+                    background: rgba(24, 144, 255, 0.8);
+                    border-color: #1890ff;
+                    color: #ffffff;
+
+                    &:hover {
+                        background: #1890ff;
+                        border-color: #40a9ff;
+                    }
+                }
+
+                span {
+                    color: rgba(255, 255, 255, 0.8);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,320 @@
+.alarm-management {
+    padding: 20px;
+    background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+    min-height: 100vh;
+
+    .filter-card {
+        margin-bottom: 16px;
+        background: rgba(26, 35, 50, 0.8);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-card-body {
+            padding: 16px;
+        }
+
+        .ant-select {
+            margin-top: 4px;
+
+            .ant-select-selector {
+                background: rgba(0, 20, 40, 0.8);
+                border-color: rgba(74, 144, 226, 0.3);
+                color: #ffffff;
+            }
+
+            &:hover .ant-select-selector {
+                border-color: rgba(74, 144, 226, 0.6);
+            }
+
+            &.ant-select-focused .ant-select-selector {
+                border-color: #4a90e2;
+                box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+            }
+        }
+
+        .ant-picker {
+            margin-top: 4px;
+            background: rgba(0, 20, 40, 0.8);
+            border-color: rgba(74, 144, 226, 0.3);
+            color: #ffffff;
+
+            &:hover {
+                border-color: rgba(74, 144, 226, 0.6);
+            }
+
+            &.ant-picker-focused {
+                border-color: #4a90e2;
+                box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+            }
+
+            input {
+                background: transparent;
+                color: #ffffff;
+            }
+        }
+
+        .ant-btn {
+            background: rgba(74, 144, 226, 0.8);
+            border-color: #4a90e2;
+            color: #ffffff;
+
+            &:hover {
+                background: rgba(74, 144, 226, 1);
+                border-color: #5ba0f2;
+            }
+
+            &:not(.ant-btn-primary) {
+                background: rgba(74, 144, 226, 0.2);
+
+                &:hover {
+                    background: rgba(74, 144, 226, 0.4);
+                }
+            }
+        }
+    }
+
+    .table-card {
+        background: rgba(26, 35, 50, 0.8);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-card-body {
+            padding: 16px;
+        }
+
+        .ant-table {
+            background: transparent;
+
+            .ant-table-thead > tr > th {
+                background: rgba(74, 144, 226, 0.2);
+                border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+                color: #ffffff;
+                font-weight: 600;
+            }
+
+            .ant-table-tbody > tr {
+                background: rgba(26, 35, 50, 0.6);
+
+                &:hover {
+                    background: rgba(74, 144, 226, 0.1) !important;
+                }
+
+                > td {
+                    border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+                    color: rgba(255, 255, 255, 0.9);
+                }
+            }
+
+            .ant-table-pagination {
+                .ant-pagination-item {
+                    background: rgba(74, 144, 226, 0.2);
+                    border-color: rgba(74, 144, 226, 0.3);
+
+                    a {
+                        color: #ffffff;
+                    }
+
+                    &:hover {
+                        background: rgba(74, 144, 226, 0.4);
+                        border-color: #4a90e2;
+                    }
+
+                    &.ant-pagination-item-active {
+                        background: #4a90e2;
+                        border-color: #4a90e2;
+
+                        a {
+                            color: #ffffff;
+                        }
+                    }
+                }
+
+                .ant-pagination-prev,
+                .ant-pagination-next {
+                    .ant-pagination-item-link {
+                        background: rgba(74, 144, 226, 0.2);
+                        border-color: rgba(74, 144, 226, 0.3);
+                        color: #ffffff;
+
+                        &:hover {
+                            background: rgba(74, 144, 226, 0.4);
+                            border-color: #4a90e2;
+                        }
+                    }
+                }
+
+                .ant-pagination-options {
+                    .ant-select {
+                        .ant-select-selector {
+                            background: rgba(74, 144, 226, 0.2);
+                            border-color: rgba(74, 144, 226, 0.3);
+                            color: #ffffff;
+                        }
+                    }
+                }
+
+                .ant-pagination-total-text {
+                    color: rgba(255, 255, 255, 0.8);
+                }
+            }
+        }
+
+        .ant-btn-link {
+            color: #4a90e2;
+
+            &:hover {
+                color: #5ba0f2;
+            }
+        }
+    }
+}
+
+.alarm-detail-modal {
+    .ant-modal-content {
+        background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+        border: 1px solid #4a90e2;
+        border-radius: 8px;
+    }
+
+    .ant-modal-header {
+        background: transparent;
+        border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-modal-title {
+            color: #ffffff;
+            font-weight: 600;
+        }
+    }
+
+    .ant-modal-body {
+        background: transparent;
+    }
+
+    .alarm-detail {
+        .ant-typography {
+            color: rgba(255, 255, 255, 0.9);
+
+            &.ant-typography-strong {
+                color: #ffffff;
+            }
+        }
+
+        .ant-tag {
+            margin-left: 8px;
+        }
+    }
+
+    .ant-modal-close {
+        color: #ffffff;
+
+        &:hover {
+            color: #4a90e2;
+        }
+    }
+}
+
+// 下拉菜单样式
+.ant-select-dropdown {
+    background: rgba(26, 35, 50, 0.95);
+    border: 1px solid rgba(74, 144, 226, 0.3);
+
+    .ant-select-item {
+        color: rgba(255, 255, 255, 0.9);
+
+        &:hover {
+            background: rgba(74, 144, 226, 0.2);
+        }
+
+        &.ant-select-item-option-selected {
+            background: rgba(74, 144, 226, 0.4);
+            color: #ffffff;
+        }
+    }
+}
+
+// 日期选择器下拉面板样式
+.ant-picker-dropdown {
+    .ant-picker-panel-container {
+        background: rgba(26, 35, 50, 0.95);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-picker-panel {
+            background: transparent;
+
+            .ant-picker-header {
+                border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+
+                button {
+                    color: #ffffff;
+
+                    &:hover {
+                        color: #4a90e2;
+                    }
+                }
+            }
+
+            .ant-picker-content {
+                th {
+                    color: rgba(255, 255, 255, 0.8);
+                }
+
+                td {
+                    color: rgba(255, 255, 255, 0.9);
+
+                    &:hover .ant-picker-cell-inner {
+                        background: rgba(74, 144, 226, 0.2);
+                    }
+
+                    &.ant-picker-cell-selected .ant-picker-cell-inner {
+                        background: #4a90e2;
+                        color: #ffffff;
+                    }
+
+                    &.ant-picker-cell-today .ant-picker-cell-inner {
+                        border-color: #4a90e2;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+    .alarm-management {
+        padding: 15px;
+
+        .filter-card {
+            .ant-row {
+                .ant-col {
+                    margin-bottom: 8px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .alarm-management {
+        padding: 10px;
+
+        .filter-card {
+            .ant-row {
+                .ant-col {
+                    span: 24;
+                    margin-bottom: 12px;
+                }
+            }
+        }
+
+        .table-card {
+            .ant-table {
+                font-size: 12px;
+            }
+        }
+    }
+
+    .alarm-detail-modal {
+        .ant-modal-content {
+            margin: 10px;
+        }
+    }
+}

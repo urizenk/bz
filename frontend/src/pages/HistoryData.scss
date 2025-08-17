@@ -1,0 +1,75 @@
+.history-data-page {
+  .ant-form {
+    .ant-form-item-label > label {
+      color: white !important;
+    }
+    
+    .ant-select {
+      .ant-select-selector {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        color: white !important;
+      }
+      
+      .ant-select-arrow {
+        color: rgba(255, 255, 255, 0.6) !important;
+      }
+    }
+    
+    .ant-picker {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      color: white !important;
+      
+      .ant-picker-input > input {
+        color: white !important;
+        background: transparent !important;
+        
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.5) !important;
+        }
+      }
+      
+      .ant-picker-suffix {
+        color: rgba(255, 255, 255, 0.6) !important;
+      }
+    }
+    
+    .ant-radio-group {
+      .ant-radio-button-wrapper {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        
+        &:hover {
+          background: rgba(255, 255, 255, 0.2) !important;
+          color: white !important;
+        }
+        
+        &.ant-radio-button-wrapper-checked {
+          background: #1890ff !important;
+          border-color: #1890ff !important;
+          color: white !important;
+        }
+      }
+    }
+    
+    .ant-btn-primary {
+      background: #1890ff !important;
+      border-color: #1890ff !important;
+      
+      &:hover {
+        background: #40a9ff !important;
+        border-color: #40a9ff !important;
+      }
+    }
+  }
+  
+  .ant-spin {
+    .ant-spin-dot {
+      .ant-spin-dot-item {
+        background-color: #1890ff !important;
+      }
+    }
+  }
+}

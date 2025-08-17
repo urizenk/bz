@@ -1,0 +1,308 @@
+.alarm-statistics {
+    padding: 20px;
+
+    .stat-card {
+        background: rgba(26, 35, 50, 0.8);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-color: rgba(74, 144, 226, 0.6);
+            background: rgba(26, 35, 50, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .ant-card-body {
+            padding: 20px;
+        }
+
+        .ant-statistic {
+            .ant-statistic-title {
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .ant-statistic-content {
+                .ant-statistic-content-prefix {
+                    margin-right: 8px;
+                    font-size: 20px;
+                }
+            }
+        }
+
+        &.total-card {
+            border-color: rgba(74, 144, 226, 0.5);
+
+            .ant-statistic-content-prefix {
+                color: #4a90e2;
+            }
+        }
+
+        &.critical-card {
+            border-color: rgba(255, 77, 79, 0.5);
+
+            .ant-statistic-content-prefix {
+                color: #ff4d4f;
+            }
+        }
+
+        &.warning-card {
+            border-color: rgba(250, 173, 20, 0.5);
+
+            .ant-statistic-content-prefix {
+                color: #faad14;
+            }
+        }
+
+        &.info-card {
+            border-color: rgba(24, 144, 255, 0.5);
+
+            .ant-statistic-content-prefix {
+                color: #1890ff;
+            }
+        }
+
+        &.active-card {
+            border-color: rgba(255, 77, 79, 0.5);
+
+            .ant-statistic-content-prefix {
+                color: #ff4d4f;
+            }
+        }
+
+        &.recovered-card {
+            border-color: rgba(82, 196, 26, 0.5);
+
+            .ant-statistic-content-prefix {
+                color: #52c41a;
+            }
+        }
+
+        &.recovery-card {
+            border-color: rgba(82, 196, 26, 0.5);
+
+            .recovery-rate {
+                text-align: center;
+
+                .rate-title {
+                    color: rgba(255, 255, 255, 0.8);
+                    font-size: 14px;
+                    margin-bottom: 12px;
+                }
+            }
+        }
+    }
+
+    .trend-card {
+        background: rgba(26, 35, 50, 0.8);
+        border: 1px solid rgba(74, 144, 226, 0.3);
+        border-radius: 8px;
+        min-height: 300px;
+
+        .ant-card-body {
+            padding: 20px;
+        }
+
+        .trend-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+
+            h3 {
+                color: #ffffff;
+                margin: 0;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .trend-legend {
+                display: flex;
+                gap: 16px;
+
+                .legend-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    color: rgba(255, 255, 255, 0.8);
+                    font-size: 12px;
+
+                    .legend-color {
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 2px;
+                    }
+
+                    &.critical .legend-color {
+                        background: #ff4d4f;
+                    }
+
+                    &.warning .legend-color {
+                        background: #faad14;
+                    }
+
+                    &.info .legend-color {
+                        background: #1890ff;
+                    }
+                }
+            }
+        }
+
+        .trend-content {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .trend-placeholder {
+                text-align: center;
+                color: rgba(255, 255, 255, 0.6);
+
+                p {
+                    margin: 8px 0;
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+    .alarm-statistics {
+        padding: 15px;
+
+        .stat-card {
+            .ant-card-body {
+                padding: 16px;
+            }
+
+            .ant-statistic {
+                .ant-statistic-content {
+                    .ant-statistic-content-value {
+                        font-size: 20px !important;
+                    }
+
+                    .ant-statistic-content-prefix {
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+
+        .trend-card {
+            .trend-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+
+                .trend-legend {
+                    gap: 12px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .alarm-statistics {
+        padding: 10px;
+
+        .ant-row {
+            .ant-col {
+                margin-bottom: 12px;
+            }
+        }
+
+        .stat-card {
+            .ant-card-body {
+                padding: 12px;
+            }
+
+            .ant-statistic {
+                .ant-statistic-title {
+                    font-size: 12px;
+                }
+
+                .ant-statistic-content {
+                    .ant-statistic-content-value {
+                        font-size: 18px !important;
+                    }
+
+                    .ant-statistic-content-prefix {
+                        font-size: 14px;
+                        margin-right: 6px;
+                    }
+                }
+            }
+
+            &.recovery-card {
+                .recovery-rate {
+                    .ant-progress {
+                        .ant-progress-circle {
+                            width: 60px !important;
+                            height: 60px !important;
+                        }
+                    }
+                }
+            }
+        }
+
+        .trend-card {
+            .trend-header {
+                .trend-legend {
+                    flex-wrap: wrap;
+                    gap: 8px;
+
+                    .legend-item {
+                        font-size: 11px;
+
+                        .legend-color {
+                            width: 10px;
+                            height: 10px;
+                        }
+                    }
+                }
+            }
+
+            .trend-content {
+                height: 150px;
+
+                .trend-placeholder {
+                    p {
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 动画效果
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(74, 144, 226, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(74, 144, 226, 0);
+    }
+}
+
+.stat-card.active-card {
+    animation: pulse 2s infinite;
+}
+
+// 进度条自定义样式
+.ant-progress-circle {
+    .ant-progress-text {
+        fill: #ffffff !important;
+    }
+}

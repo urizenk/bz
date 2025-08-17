@@ -1,0 +1,191 @@
+.configuration-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+
+  .config-card {
+    background: rgba(0, 20, 40, 0.8);
+    border: 1px solid rgba(0, 150, 255, 0.3);
+
+    .ant-card-head {
+      border-bottom: 1px solid rgba(0, 150, 255, 0.2);
+      min-height: 36px;
+      padding: 0 12px;
+
+      .ant-card-head-title {
+        padding: 8px 0;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.9);
+
+        .panel-title {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+
+          .anticon {
+            color: #0096ff;
+          }
+        }
+      }
+    }
+
+    .ant-card-body {
+      padding: 12px;
+    }
+
+    &:hover {
+      border-color: rgba(0, 150, 255, 0.5);
+      background: rgba(0, 30, 60, 0.9);
+    }
+  }
+
+  .config-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+  }
+
+  .vibration-directions {
+    .ant-checkbox-wrapper {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 11px;
+      margin-bottom: 4px;
+
+      .ant-checkbox {
+        .ant-checkbox-inner {
+          background-color: transparent;
+          border-color: rgba(0, 150, 255, 0.5);
+        }
+
+        &.ant-checkbox-checked {
+          .ant-checkbox-inner {
+            background-color: #0096ff;
+            border-color: #0096ff;
+          }
+        }
+      }
+    }
+  }
+
+  .param-item {
+    margin-bottom: 8px;
+
+    label {
+      display: block;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .ant-select {
+      .ant-select-selector {
+        background-color: rgba(0, 10, 20, 0.5);
+        border-color: rgba(0, 150, 255, 0.3);
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      &:hover .ant-select-selector {
+        border-color: rgba(0, 150, 255, 0.5);
+      }
+
+      &.ant-select-focused .ant-select-selector {
+        border-color: #0096ff;
+        box-shadow: 0 0 0 2px rgba(0, 150, 255, 0.2);
+      }
+    }
+  }
+
+  .device-info {
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 11px;
+
+      .label {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .value {
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+      }
+    }
+  }
+
+  .spectrum-actions {
+    .ant-btn {
+      background-color: rgba(0, 150, 255, 0.2);
+      border-color: rgba(0, 150, 255, 0.5);
+      color: #ffffff;
+      font-size: 11px;
+      height: 28px;
+
+      &:hover {
+        background-color: rgba(0, 150, 255, 0.4);
+        border-color: #0096ff;
+      }
+
+      &.ant-btn-primary {
+        background-color: rgba(0, 150, 255, 0.8);
+
+        &:hover {
+          background-color: rgba(0, 150, 255, 1);
+        }
+      }
+
+      .anticon {
+        font-size: 11px;
+      }
+    }
+  }
+
+  .panel-actions {
+    margin-top: 8px;
+
+    .ant-btn {
+      background-color: rgba(0, 150, 255, 0.8);
+      border-color: #0096ff;
+      color: #ffffff;
+      font-size: 12px;
+
+      &:hover {
+        background-color: rgba(0, 150, 255, 1);
+        border-color: #40a9ff;
+      }
+
+      &:not(.ant-btn-primary) {
+        background-color: transparent;
+        color: rgba(255, 255, 255, 0.8);
+
+        &:hover {
+          background-color: rgba(0, 150, 255, 0.2);
+          color: #ffffff;
+        }
+      }
+    }
+  }
+
+  // 自定义滚动条
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 150, 255, 0.3);
+    border-radius: 2px;
+
+    &:hover {
+      background: rgba(0, 150, 255, 0.5);
+    }
+  }
+}

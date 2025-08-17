@@ -1,0 +1,123 @@
+.pipeline-system {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  svg {
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  }
+
+  .main-pipeline {
+    .pump {
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+
+      &.pump-normal {
+        .status-light {
+          fill: #2ecc71;
+        }
+      }
+
+      &.pump-warning {
+        .status-light {
+          fill: #f39c12;
+        }
+      }
+
+      &.pump-error {
+        .status-light {
+          fill: #e74c3c;
+        }
+      }
+
+      &.pump-stopped {
+        opacity: 0.6;
+        
+        .status-light {
+          fill: #95a5a6;
+        }
+      }
+    }
+  }
+
+  .flow-animation {
+    circle {
+      filter: drop-shadow(0 0 4px #40a9ff);
+    }
+  }
+
+  .diagnosis-module {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.8);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    .module-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+
+      .module-icon {
+        font-size: 24px;
+        opacity: 0.8;
+      }
+
+      .module-text {
+        .module-status {
+          font-size: 12px;
+          color: rgba(255, 255, 255, 0.6);
+          margin-top: 4px;
+        }
+      }
+    }
+  }
+
+  // 响应式设计
+  @media (max-width: 1200px) {
+    svg {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .diagnosis-module {
+      padding: 16px;
+      
+      .module-content {
+        gap: 8px;
+        
+        .module-icon {
+          font-size: 20px;
+        }
+        
+        .module-text {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}

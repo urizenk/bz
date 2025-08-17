@@ -1,0 +1,53 @@
+{
+    "name": "pump-visualization-frontend",
+    "version": "1.0.0",
+    "private": true,
+    "dependencies": {
+        "@ant-design/icons": "^5.2.6",
+        "@types/node": "^18.16.0",
+        "@types/react": "^18.2.21",
+        "@types/react-dom": "^18.2.7",
+        "antd": "^5.9.0",
+        "axios": "^1.5.0",
+        "echarts": "^5.4.3",
+        "echarts-for-react": "^3.0.2",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-router-dom": "^6.15.0",
+        "typescript": "^5.2.2",
+        "dayjs": "^1.11.9",
+        "lodash": "^4.17.21",
+        "@types/lodash": "^4.14.197"
+    },
+    "devDependencies": {
+        "vite": "^4.4.9",
+        "@vitejs/plugin-react": "^4.0.4",
+        "sass": "^1.66.1",
+        "@types/react-router-dom": "^5.3.3",
+        "eslint": "^8.48.0",
+        "eslint-plugin-react": "^7.33.2",
+        "eslint-plugin-react-hooks": "^4.6.0"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "preview": "vite preview"
+    },
+    "eslintConfig": {
+        "extends": [
+            "react-app"
+        ]
+    },
+    "browserslist": {
+        "production": [
+            ">0.2%",
+            "not dead",
+            "not op_mini all"
+        ],
+        "development": [
+            "last 1 chrome version",
+            "last 1 firefox version",
+            "last 1 safari version"
+        ]
+    }
+}

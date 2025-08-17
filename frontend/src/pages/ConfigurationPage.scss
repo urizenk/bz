@@ -1,0 +1,394 @@
+.configuration-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+    
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        background: rgba(26, 35, 50, 0.8);
+        border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+        backdrop-filter: blur(10px);
+
+        .header-left {
+            h1 {
+                color: #ffffff;
+                margin: 0 0 8px 0;
+                font-size: 24px;
+                font-weight: 600;
+                background: linear-gradient(45deg, #4a90e2, #74b9ff);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .breadcrumb {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 14px;
+
+                .separator {
+                    color: rgba(255, 255, 255, 0.5);
+                }
+
+                span:not(.separator) {
+                    cursor: pointer;
+                    transition: color 0.3s ease;
+
+                    &:hover {
+                        color: #4a90e2;
+                    }
+                }
+            }
+        }
+
+        .header-right {
+            .ant-btn {
+                background: rgba(74, 144, 226, 0.8);
+                border-color: #4a90e2;
+                color: #ffffff;
+                height: 36px;
+                padding: 0 16px;
+
+                &:hover {
+                    background: rgba(74, 144, 226, 1);
+                    border-color: #5ba0f2;
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+                }
+
+                &:not(.ant-btn-primary) {
+                    background: rgba(74, 144, 226, 0.2);
+
+                    &:hover {
+                        background: rgba(74, 144, 226, 0.4);
+                    }
+                }
+
+                .anticon {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+
+    .page-content {
+        padding: 0;
+        height: calc(100vh - 80px);
+
+        .config-tabs {
+            height: 100%;
+
+            .ant-tabs-nav {
+                background: rgba(26, 35, 50, 0.6);
+                margin: 0;
+                padding: 24px 0;
+                border-right: 1px solid rgba(74, 144, 226, 0.3);
+                width: 250px;
+
+                &::before {
+                    border-right: none;
+                }
+
+                .ant-tabs-nav-wrap {
+                    .ant-tabs-nav-list {
+                        .ant-tabs-tab {
+                            background: transparent;
+                            border: none;
+                            color: rgba(255, 255, 255, 0.7);
+                            font-size: 15px;
+                            font-weight: 500;
+                            padding: 16px 24px;
+                            margin: 4px 12px;
+                            border-radius: 8px;
+                            transition: all 0.3s ease;
+                            width: calc(100% - 24px);
+                            justify-content: flex-start;
+
+                            &:hover {
+                                color: #4a90e2;
+                                background: rgba(74, 144, 226, 0.1);
+                            }
+
+                            &.ant-tabs-tab-active {
+                                color: #ffffff;
+                                background: rgba(74, 144, 226, 0.3);
+                                border-right: 3px solid #4a90e2;
+
+                                .ant-tabs-tab-btn {
+                                    color: #ffffff;
+                                }
+                            }
+
+                            .ant-tabs-tab-btn {
+                                .anticon {
+                                    margin-right: 12px;
+                                    font-size: 16px;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .ant-tabs-ink-bar {
+                    background: #4a90e2;
+                    width: 3px;
+                    right: 0;
+                    left: auto;
+                }
+            }
+
+            .ant-tabs-content-holder {
+                background: transparent;
+                margin-left: 250px;
+                padding: 24px;
+
+                .ant-tabs-content {
+                    height: 100%;
+
+                    .ant-tabs-tabpane {
+                        padding: 0;
+                        background: transparent;
+                        height: 100%;
+                        overflow-y: auto;
+
+                        &::-webkit-scrollbar {
+                            width: 6px;
+                        }
+
+                        &::-webkit-scrollbar-track {
+                            background: rgba(0, 0, 0, 0.1);
+                            border-radius: 3px;
+                        }
+
+                        &::-webkit-scrollbar-thumb {
+                            background: rgba(74, 144, 226, 0.3);
+                            border-radius: 3px;
+
+                            &:hover {
+                                background: rgba(74, 144, 226, 0.5);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 确认弹窗样式
+.config-confirm-modal {
+    .ant-modal-content {
+        background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+        border: 1px solid #4a90e2;
+        border-radius: 8px;
+    }
+
+    .ant-modal-header {
+        background: transparent;
+        border-bottom: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-modal-title {
+            color: #ffffff;
+            font-weight: 600;
+        }
+    }
+
+    .ant-modal-body {
+        background: transparent;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .ant-modal-footer {
+        background: transparent;
+        border-top: 1px solid rgba(74, 144, 226, 0.3);
+
+        .ant-btn {
+            background: rgba(74, 144, 226, 0.8);
+            border-color: #4a90e2;
+            color: #ffffff;
+
+            &:hover {
+                background: rgba(74, 144, 226, 1);
+                border-color: #5ba0f2;
+            }
+
+            &:not(.ant-btn-primary) {
+                background: rgba(74, 144, 226, 0.2);
+
+                &:hover {
+                    background: rgba(74, 144, 226, 0.4);
+                }
+            }
+        }
+    }
+
+    .ant-modal-close {
+        color: #ffffff;
+
+        &:hover {
+            color: #4a90e2;
+        }
+    }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+    .configuration-page {
+        .page-header {
+            padding: 16px 20px;
+
+            .header-left {
+                h1 {
+                    font-size: 20px;
+                }
+
+                .breadcrumb {
+                    font-size: 13px;
+                }
+            }
+
+            .header-right {
+                .ant-btn {
+                    height: 32px;
+                    padding: 0 12px;
+                    font-size: 13px;
+
+                    .anticon {
+                        font-size: 13px;
+                    }
+                }
+            }
+        }
+
+        .page-content {
+            height: calc(100vh - 70px);
+
+            .config-tabs {
+                .ant-tabs-nav {
+                    width: 220px;
+                    padding: 20px 0;
+
+                    .ant-tabs-nav-wrap {
+                        .ant-tabs-nav-list {
+                            .ant-tabs-tab {
+                                font-size: 14px;
+                                padding: 14px 20px;
+                                margin: 3px 10px;
+                                width: calc(100% - 20px);
+
+                                .ant-tabs-tab-btn {
+                                    .anticon {
+                                        font-size: 14px;
+                                        margin-right: 10px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .ant-tabs-content-holder {
+                    margin-left: 220px;
+                    padding: 20px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .configuration-page {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 16px;
+
+            .header-left {
+                h1 {
+                    font-size: 18px;
+                }
+
+                .breadcrumb {
+                    font-size: 12px;
+                }
+            }
+
+            .header-right {
+                align-self: flex-end;
+
+                .ant-space {
+                    .ant-space-item {
+                        .ant-btn {
+                            height: 28px;
+                            padding: 0 10px;
+                            font-size: 12px;
+
+                            .anticon {
+                                font-size: 12px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .page-content {
+            height: calc(100vh - 90px);
+
+            .config-tabs {
+                .ant-tabs-nav {
+                    width: 180px;
+                    padding: 16px 0;
+
+                    .ant-tabs-nav-wrap {
+                        .ant-tabs-nav-list {
+                            .ant-tabs-tab {
+                                font-size: 13px;
+                                padding: 12px 16px;
+                                margin: 2px 8px;
+                                width: calc(100% - 16px);
+
+                                .ant-tabs-tab-btn {
+                                    .anticon {
+                                        font-size: 13px;
+                                        margin-right: 8px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .ant-tabs-content-holder {
+                    margin-left: 180px;
+                    padding: 16px;
+                }
+            }
+        }
+    }
+}
+
+// 动画效果
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.configuration-page {
+    animation: slideInFromLeft 0.6s ease-out;
+}
+
+.ant-tabs-tabpane {
+    animation: slideInFromLeft 0.4s ease-out;
+}

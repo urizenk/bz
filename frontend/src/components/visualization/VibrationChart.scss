@@ -1,0 +1,64 @@
+.vibration-chart {
+  background: rgba(0, 20, 40, 0.8);
+  border: 1px solid rgba(0, 150, 255, 0.3);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 4px;
+
+    .chart-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .title-text {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .value-text {
+        color: #00ff88;
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+
+    .ant-checkbox-wrapper {
+      .ant-checkbox {
+        .ant-checkbox-inner {
+          background-color: transparent;
+          border-color: rgba(0, 150, 255, 0.5);
+        }
+
+        &.ant-checkbox-checked {
+          .ant-checkbox-inner {
+            background-color: #0096ff;
+            border-color: #0096ff;
+          }
+        }
+      }
+    }
+  }
+
+  .chart-container {
+    position: relative;
+    
+    canvas {
+      display: block;
+      background: rgba(0, 10, 20, 0.5);
+      border-radius: 4px;
+    }
+  }
+
+  &:hover {
+    border-color: rgba(0, 150, 255, 0.5);
+    background: rgba(0, 30, 60, 0.9);
+  }
+}

@@ -1,0 +1,313 @@
+.pump-system-overview {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1220 0%, #1a2332 50%, #2d3748 100%);
+  padding: 20px;
+  color: #ffffff;
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 20px 0;
+
+    .page-title {
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 600;
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .status-indicators {
+      display: flex;
+      gap: 20px;
+      
+      .ant-badge {
+        color: #ffffff;
+        
+        .ant-badge-status-text {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+
+  .main-content {
+    .model-card,
+    .pipeline-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 20px;
+
+      .ant-card-head {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        
+        .ant-card-head-title {
+          color: #ffffff;
+          font-size: 18px;
+          font-weight: 600;
+        }
+      }
+
+      .ant-card-body {
+        position: relative;
+      }
+    }
+
+    .pump-model-section {
+      .grid-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 20px 20px;
+        z-index: 1;
+      }
+
+      .pump-component {
+        .component-container {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          padding: 10px;
+          backdrop-filter: blur(5px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+          }
+
+          .component-image {
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            transition: all 0.3s ease;
+
+            &.rotating {
+              animation: rotate 3s linear infinite;
+            }
+          }
+
+          .component-info {
+            margin-top: 8px;
+            text-align: center;
+
+            .component-name {
+              color: #ffffff;
+              font-size: 14px;
+              display: block;
+              margin-bottom: 4px;
+            }
+
+            .component-status {
+              .ant-badge-status-text {
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 12px;
+              }
+            }
+          }
+        }
+
+        .parameter-bubbles {
+          .parameter-bubble {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 8px 12px;
+            border: 2px solid;
+            backdrop-filter: blur(5px);
+            min-width: 60px;
+            text-align: center;
+            animation: pulse 2s ease-in-out infinite;
+
+            .bubble-value {
+              font-size: 16px;
+              font-weight: bold;
+              line-height: 1;
+            }
+
+            .bubble-unit {
+              font-size: 10px;
+              opacity: 0.8;
+              line-height: 1;
+            }
+
+            &.rpm-bubble {
+              border-color: #ff6b6b;
+              color: #ff6b6b;
+            }
+
+            &.power-bubble {
+              border-color: #4ecdc4;
+              color: #4ecdc4;
+            }
+
+            &.temp-bubble {
+              border-color: #ffe66d;
+              color: #ffe66d;
+            }
+          }
+        }
+      }
+
+      .connection-lines {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 5;
+        pointer-events: none;
+      }
+    }
+
+    .pipeline-section {
+      .pipeline-svg {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+
+        .pump {
+          cursor: pointer;
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: scale(1.1);
+          }
+
+          &.pump-normal circle {
+            filter: url(#glow);
+          }
+
+          &.pump-warning circle {
+            animation: blink 1s ease-in-out infinite alternate;
+          }
+
+          &.pump-error circle {
+            animation: blink 0.5s ease-in-out infinite alternate;
+          }
+        }
+
+        .flow-animation circle {
+          filter: drop-shadow(0 0 3px #40a9ff);
+        }
+      }
+    }
+
+    .info-panels {
+      .ant-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+
+        .ant-card-head {
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          
+          .ant-card-head-title {
+            color: #ffffff;
+            font-size: 16px;
+          }
+        }
+
+        .stat-item {
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 8px;
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          .ant-typography {
+            color: rgba(255, 255, 255, 0.8);
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+  .pump-system-overview {
+    .main-content {
+      .pump-model-section {
+        .pump-component {
+          .component-container {
+            .component-image {
+              width: 80px !important;
+              height: 60px !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .pump-system-overview {
+    padding: 10px;
+
+    .page-header {
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+
+      .page-title {
+        font-size: 24px;
+      }
+    }
+
+    .main-content {
+      .pump-model-section {
+        .pump-component {
+          .component-container {
+            .component-image {
+              width: 60px !important;
+              height: 45px !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}

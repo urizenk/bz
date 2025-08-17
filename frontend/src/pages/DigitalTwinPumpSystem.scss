@@ -1,0 +1,905 @@
+.digital-twin-pump-system {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1525 0%, #1a2b42 30%, #2d4263 70%, #3d5a7a 100%);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Microsoft YaHei', sans-serif;
+
+  // 网格纹理背景
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: 1;
+  }
+
+  /* ===== 顶部导航区域 ===== */
+  .unit-tabs {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+
+    .tab {
+      background: rgba(74, 144, 226, 0.3);
+      border: 1px solid rgba(74, 144, 226, 0.6);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.active {
+        background: rgba(74, 144, 226, 0.8);
+        border-color: #4a90e2;
+        box-shadow: 0 2px 8px rgba(74, 144, 226, 0.4);
+      }
+
+      &:hover {
+        background: rgba(74, 144, 226, 0.6);
+      }
+    }
+  }
+
+  .system-title {
+    position: absolute;
+    top: 20px;
+    right: 150px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 600;
+    z-index: 100;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .temperature-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #ffffff;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 100;
+  }
+
+  /* ===== 左侧数据面板 ===== */
+  .left-data-panel {
+    position: absolute;
+    left: 20px;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    z-index: 100;
+
+    .circular-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(15, 25, 40, 0.8);
+      border-radius: 8px;
+      padding: 15px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      .circular-progress {
+        position: relative;
+        margin-bottom: 10px;
+
+        .indicator-content {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          text-align: center;
+
+          .main-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            line-height: 1;
+          }
+
+          .unit {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+          }
+        }
+      }
+
+      .indicator-label {
+        color: #ffffff;
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+
+      .indicator-value {
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      &.power-indicator-main {
+        border-left: 4px solid #52c4a1;
+      }
+
+      &.speed-indicator-main {
+        border-left: 4px solid #ffc107;
+      }
+    }
+  }
+
+  /* ===== 振动数据进度条 ===== */
+  .vibration-bars {
+    position: absolute;
+    left: 300px;
+    top: 120px;
+    right: 400px;
+    z-index: 50;
+
+    .vibration-item {
+      margin-bottom: 15px;
+
+      .vibration-label {
+        color: #ffffff;
+        font-size: 14px;
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .vibration-progress {
+        .ant-progress-bg {
+          border-radius: 6px !important;
+        }
+
+        .ant-progress-inner {
+          background: rgba(255, 255, 255, 0.1) !important;
+          border-radius: 6px !important;
+        }
+      }
+    }
+  }
+
+  /* ===== 右侧指标设置面板 ===== */
+  .indicator-panel {
+    position: absolute;
+    right: 20px;
+    top: 120px;
+    width: 350px;
+    background: rgba(15, 25, 40, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+
+    .panel-title {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 10px;
+    }
+
+    .pump-info {
+      margin-bottom: 20px;
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 12px;
+
+        .info-value {
+          color: #ffffff;
+        }
+      }
+    }
+
+    .display-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+
+      .ant-typography {
+        color: #ffffff;
+        margin: 0;
+      }
+
+      .toggle-status {
+        background: #ff4d4f;
+        color: #ffffff;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 10px;
+      }
+    }
+
+    .vibration-checkboxes {
+      margin-bottom: 20px;
+
+      .checkbox-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 10px;
+
+        .ant-checkbox-wrapper {
+          color: rgba(255, 255, 255, 0.8);
+          font-size: 12px;
+
+          .ant-checkbox-checked .ant-checkbox-inner {
+            background-color: #1890ff;
+            border-color: #1890ff;
+          }
+        }
+      }
+    }
+
+    .parameters-section {
+      .section-title {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .parameter-item {
+        .parameter-details {
+          margin-left: 10px;
+          
+          .ant-typography {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 11px;
+            display: block;
+            margin-bottom: 3px;
+          }
+        }
+      }
+    }
+  }
+
+  /* ===== 轴心轨迹图 ===== */
+  .orbit-charts {
+    position: absolute;
+    right: 20px;
+    bottom: 120px;
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+
+    .chart-item {
+      background: rgba(15, 25, 40, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 15px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+
+      .chart-title {
+        color: #ffffff;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .orbit-display {
+        margin-bottom: 10px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 6px;
+      }
+
+      .chart-label {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .chart-scale {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+  }
+
+  /* ===== 底部告警信息栏 ===== */
+  .alarm-info-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35px;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    .alarm-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+
+      .alarm-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+
+        &.normal {
+          background: #52c41a;
+          box-shadow: 0 0 6px #52c41a;
+        }
+
+        &.warning {
+          background: #faad14;
+          box-shadow: 0 0 6px #faad14;
+        }
+
+        &.error {
+          background: #ff4d4f;
+          box-shadow: 0 0 6px #ff4d4f;
+        }
+      }
+    }
+
+    .system-info {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+    }
+  }
+
+  /* ===== 左侧平台菜单 ===== */
+  .platform-menu {
+    position: absolute;
+    left: 20px;
+    top: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+
+    .menu-item {
+      background: rgba(15, 25, 40, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 15px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      min-width: 140px;
+      text-align: center;
+
+      &.active {
+        background: rgba(74, 144, 226, 0.8);
+        border-color: #4a90e2;
+        box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+      }
+
+      &:hover {
+        background: rgba(74, 144, 226, 0.6);
+        transform: translateX(5px);
+      }
+    }
+  }
+
+  /* ===== 主要3D展示区域 ===== */
+  .main-display-area {
+    position: absolute;
+    top: 180px;
+    left: 200px;
+    right: 400px;
+    bottom: 200px;
+    perspective: 1200px;
+    perspective-origin: center center;
+    z-index: 10;
+
+    .grid-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(74, 144, 226, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(116, 208, 241, 0.1) 0%, transparent 50%);
+    }
+
+    /* ===== 主管道系统 ===== */
+    .main-pipeline {
+      position: absolute;
+      bottom: 100px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 5;
+
+      .horizontal-main-pipe {
+        width: 100%;
+        height: 50px;
+        background: linear-gradient(135deg, #4a90e2 0%, #357abd 50%, #2e5984 100%);
+        border-radius: 25px;
+        box-shadow: 
+          0 8px 20px rgba(0, 0, 0, 0.4),
+          inset 0 2px 4px rgba(255, 255, 255, 0.2),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 8px;
+          left: 0;
+          right: 0;
+          height: 8px;
+          background: linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+          border-radius: 4px;
+        }
+      }
+
+      .pipe-support {
+        position: absolute;
+        bottom: -20px;
+        width: 15px;
+        height: 30px;
+        background: linear-gradient(135deg, #666 0%, #444 100%);
+        border-radius: 3px;
+
+        &.pipe-support-1 { left: 25%; }
+        &.pipe-support-2 { left: 50%; }
+        &.pipe-support-3 { left: 75%; }
+      }
+    }
+
+    /* ===== 泵组系统容器 ===== */
+    .pump-systems-container {
+      position: absolute;
+      top: 50px;
+      left: 0;
+      right: 0;
+      height: 400px;
+      transform-style: preserve-3d;
+    }
+
+    /* ===== 单个泵组 ===== */
+    .pump-unit {
+      position: absolute;
+      width: 200px;
+      height: 450px; // 增加整体高度
+      transform-style: preserve-3d;
+      transition: all 0.5s ease;
+
+      /* ===== RPM参数指示器 ===== */
+      .rpm-indicator {
+        position: absolute;
+        z-index: 50;
+
+        .rpm-circle {
+          width: 80px;
+          height: 80px;
+          border: 3px solid #ff4757;
+          border-radius: 50%;
+          background: rgba(255, 71, 87, 0.1);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          backdrop-filter: blur(5px);
+          box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+          animation: pulse-rpm 2s ease-in-out infinite;
+
+          .rpm-value {
+            color: #ff4757;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1;
+          }
+
+          .rpm-unit {
+            color: #ff4757;
+            font-size: 12px;
+            opacity: 0.8;
+          }
+        }
+      }
+
+      /* ===== 功率参数指示器 ===== */
+      .power-indicator {
+        position: absolute;
+        z-index: 50;
+
+        .power-circle {
+          width: 70px;
+          height: 70px;
+          border: 3px solid #ff6b6b;
+          border-radius: 50%;
+          background: rgba(255, 107, 107, 0.1);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          backdrop-filter: blur(5px);
+
+          .power-value {
+            color: #ff6b6b;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1;
+          }
+
+          .power-unit {
+            color: #ff6b6b;
+            font-size: 10px;
+            opacity: 0.8;
+          }
+        }
+      }
+
+      /* ===== 蓝色泵组编号框 ===== */
+      .pump-number-box {
+        position: absolute;
+        z-index: 50;
+
+        .pump-number {
+          background: rgba(74, 144, 226, 0.8);
+          border: 1px solid #4a90e2;
+          color: #ffffff;
+          padding: 6px 15px;
+          border-radius: 4px;
+          font-size: 14px;
+          font-weight: bold;
+          box-shadow: 0 2px 8px rgba(74, 144, 226, 0.4);
+        }
+      }
+
+      /* ===== 电机部分 ===== */
+      .motor-section {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+
+        .motor-image {
+          width: 140px; // 增大电机尺寸
+          height: 100px; // 增大电机高度
+          object-fit: contain;
+          filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.4));
+          transition: all 0.3s ease;
+        }
+
+        .motor-status-light {
+          position: absolute;
+          top: 15px;
+          right: 15px;
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          box-shadow: 0 0 10px currentColor;
+
+          &.normal {
+            background: #2ecc71;
+            animation: blink-green 2s ease-in-out infinite;
+          }
+
+          &.warning {
+            background: #f39c12;
+            animation: blink-orange 1s ease-in-out infinite;
+          }
+
+          &.error {
+            background: #e74c3c;
+            animation: blink-red 0.5s ease-in-out infinite;
+          }
+        }
+      }
+
+      /* ===== 连接主轴 ===== */
+      .main-shaft {
+        position: absolute;
+        top: 95px; // 调整位置适应新的电机尺寸
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 15;
+
+        .shaft-cylinder {
+          width: 14px; // 稍微增大轴的直径
+          height: 120px; // 减少轴的长度
+          background: linear-gradient(135deg, #e8e8e8 0%, #c0c0c0 50%, #a0a0a0 100%);
+          border-radius: 7px;
+          box-shadow: 
+            2px 0 4px rgba(0, 0, 0, 0.3),
+            inset 1px 0 2px rgba(255, 255, 255, 0.4);
+        }
+      }
+
+      /* ===== 泵壳+叶轮组合 ===== */
+      .pump-assembly {
+        position: absolute;
+        top: 190px; // 调整位置
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 18;
+
+        .pump-shell {
+          position: relative;
+          width: 160px; // 增大泵壳尺寸
+          height: 120px; // 增大泵壳高度
+
+          .pump-shell-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+          }
+
+          .impeller-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px; // 调整叶轮尺寸
+            height: 90px;
+            z-index: 19;
+
+            .impeller-image {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+              filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+
+              // 移除CSS旋转动画，让GIF自然播放
+              &.stopped {
+                filter: grayscale(0.8) brightness(0.5) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+              }
+            }
+          }
+        }
+
+        .water-inlet,
+        .water-outlet {
+          position: absolute;
+          width: 30px; // 增大管口尺寸
+          height: 20px;
+          background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+          border-radius: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        .water-inlet {
+          left: -25px;
+        }
+
+        .water-outlet {
+          right: -25px;
+        }
+      }
+
+      /* ===== S型连接管道 ===== */
+      .s-shaped-pipe {
+        position: absolute;
+        bottom: 80px; // 调整位置
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+
+        .pipe-svg {
+          filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+      }
+
+      /* ===== 流体动画 ===== */
+      .fluid-animation {
+        position: absolute;
+        top: 240px; // 调整位置
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 25;
+
+        .fluid-particle {
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          background: #40a9ff;
+          border-radius: 50%;
+          box-shadow: 0 0 10px #40a9ff;
+          animation: fluid-flow-s 4s ease-in-out infinite; // 使用新的S型流动动画
+          animation-delay: var(--delay);
+        }
+      }
+    }
+
+    /* ===== 智能诊断模块 ===== */
+    .diagnosis-module {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(15, 25, 40, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 15px;
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(74, 144, 226, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .diagnosis-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #ffffff;
+
+        .diagnosis-icon {
+          font-size: 20px;
+        }
+
+        .diagnosis-text {
+          font-size: 14px;
+          font-weight: bold;
+        }
+
+        .diagnosis-status {
+          font-size: 12px;
+          opacity: 0.7;
+        }
+      }
+    }
+  }
+
+  /* ===== 底部系统信息栏 ===== */
+  .system-info-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    z-index: 100;
+  }
+}
+
+/* ===== 动画定义 ===== */
+@keyframes pulse-rpm {
+  0%, 100% { 
+    transform: scale(1); 
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+  }
+  50% { 
+    transform: scale(1.05); 
+    box-shadow: 0 6px 16px rgba(255, 71, 87, 0.6);
+  }
+}
+
+@keyframes blink-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes blink-orange {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes blink-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+// 移除叶轮旋转动画，让GIF自然播放
+
+@keyframes fluid-flow-s {
+  0% { 
+    transform: translateY(0) translateX(0) scale(1); 
+    opacity: 0; 
+  }
+  10% { 
+    opacity: 1; 
+  }
+  25% {
+    transform: translateY(30px) translateX(-15px) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(60px) translateX(15px) scale(0.8);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(90px) translateX(-10px) scale(0.6);
+    opacity: 0.8;
+  }
+  100% { 
+    transform: translateY(120px) translateX(0) scale(0.4); 
+    opacity: 0; 
+  }
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 1400px) {
+  .digital-twin-pump-system {
+    .main-display-area {
+      left: 180px;
+
+      .pump-unit {
+        width: 160px;
+        
+        .motor-section .motor-image {
+          width: 100px;
+          height: 65px;
+        }
+        
+        .pump-assembly {
+          .pump-shell {
+            width: 120px;
+            height: 85px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .digital-twin-pump-system {
+    .system-title {
+      font-size: 20px;
+      right: 120px;
+    }
+
+    .platform-menu {
+      .menu-item {
+        padding: 12px 15px;
+        font-size: 14px;
+        min-width: 120px;
+      }
+    }
+
+    .main-display-area {
+      left: 160px;
+
+      .pump-unit {
+        width: 140px;
+        
+        .motor-section .motor-image {
+          width: 80px;
+          height: 50px;
+        }
+      }
+    }
+  }
+}
